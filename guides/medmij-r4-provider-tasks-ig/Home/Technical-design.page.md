@@ -99,12 +99,14 @@ Creates the resources when a healthcare professional assigns a digital care modu
 - Create one `pt-DigitalGroupPlan` per module and set `ServiceRequest.code.text` to its display name.
 - Create a `pt-Task` for each unit of work the patient must perform, with `Task.basedOn` to the group plan and `ext-Task.DigitalActivity` to the matching `pt-DigitalActivity`. Multiple Tasks may point to the same group plan and the same digital activity.
 - Create a `pt-ExecutionOrder` only when the activity needs patient-specific scheduling or instructions. Use `occurrenceTiming` for a recurring schedule, `occurrenceDateTime` or `occurrencePeriod` for a single occurrence. A recurring schedule SHALL use a `pt-ExecutionOrder`.
+- The XIS SHOULD populate Task.lastModified whenever the date and time of the last modification is known. The element is optional in the pt-Task profile (0..1), but strongly recommended, because the PHR uses it to sort completed and stopped tasks.
 
 **Personal healthcare environment (PHR)**
 The PHR read and dislay process for Task lists is as follows:
 - Search Tasks and resolve `Task.basedOn`, `Task.focus`, and `ext-Task.DigitalActivity` from the response Bundle or via a read interaction.
 - Group Tasks by `Task.basedOn`, using `ServiceRequest.code.text` as the group label.
 - Show `pt-DigitalActivity` for generic activity content and, when present, `pt-ExecutionOrder` for scheduling and instructions.
+- The PHR SHALL be able to process a Task without Task.lastModified. In that case, it sorts completed and stopped tasks by the end date of the requested period, as described in criterion O3 of the display guideline.
 
 ### **Provider Module** {#provider-module}
 
@@ -128,7 +130,7 @@ The transactions listed in the table below, are covered in the paragraphs hereaf
 
 **Table 4: Transactions within the Provider Tasks use case**
 
-The diagram below shows one illustrative end-to-end flow through these transactions: how the actors and systems interact, and in which order. It is an example, not a normative sequence. The individual transactions are specified in the sections that follow.
+The diagram below shows one illustrative end-to-end flow through these transactions: how the actors and systems interact, and in which order. It is an example, not a normative sequence. Authorization is not shown. The individual transactions are specified in the sections that follow.
 
 {{page:ProviderTasksSequence}}
 
@@ -214,7 +216,7 @@ Both the module system (client) and the XIS (server) SHALL support the FHIR PATC
 
 **JSON Patch**
 
-JSON Patch is used in this data service. The client sends a JSON array of operation objects per [JSON Patch (RFC 6902)](https://datatracker.ietf.org/doc/html/rfc6902), with content type `application/json-patch+json`. Example replacing `Task.status` with `completed`:
+Only JSON Patch SHALL be used in this data service. The client sends a JSON array of operation objects per [JSON Patch (RFC 6902)](https://datatracker.ietf.org/doc/html/rfc6902), with content type `application/json-patch+json`. Example replacing `Task.status` with `completed`:
 
 ```
 PATCH [base]/Task/[id]
@@ -231,7 +233,7 @@ Content-Type: application/json-patch+json
 ]
 ```
 
-
+When the XIS processes a status update, it SHOULD set Task.lastModified to the date and time of that update. The module system does not need to include this element in the PATCH request.
 
 ### XIS: response message {#xis-response-message}
 
@@ -249,6 +251,12 @@ The XIS returns an HTTP Status code appropriate to the processing outcome as wel
 | Retrieve health professional | Zorgverlener | HealthProfessional | [nl-core-HealthProfessional-Practitioner](https://simplifier.net/resolve?canonical=http://nictiz.nl/fhir/StructureDefinition/nl-core-HealthProfessional-Practitioner&scope=nictiz.fhir.nl.r4.nl-core@0.12.0-beta.4), [nl-core-HealthProfessional-PractitionerRole](https://simplifier.net/resolve?canonical=http://nictiz.nl/fhir/StructureDefinition/nl-core-HealthProfessional-PractitionerRole&scope=nictiz.fhir.nl.r4.nl-core@0.12.0-beta.4) | Resolved via `Task.requester` / `ServiceRequest.requester` |
 
 **Table 6: Overview of in-scope requests**
+
+#### Serverside filtering on Task.owner
+
+The combination of XIS and DVA is responsible for filtering on Task.owner, in addition to filtering on the patient associated with the request context. Only Tasks where Task.owner references the authenticated patient SHALL be returned. Tasks with a different owner, or without an owner, SHALL NOT be returned. The PHR cannot apply this filter itself with the owner search parameter, because search parameters for patient identification SHALL NOT be included in requests. How the filtering is divided between XIS and DVA is left to the implementation.
+
+Note: In the current version of this data service, only tasks that the patient performs are in scope. This scope may be extended in a future version, for example to tasks performed by others.
 
 ### PHR: launch activity {#phr-launch-activity}
 

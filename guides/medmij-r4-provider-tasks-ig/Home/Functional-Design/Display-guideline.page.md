@@ -1,13 +1,13 @@
 # Weergaverichtlijn Aanbiedertaken
 
-## 1.2.1 Inleiding
+## Inleiding
 
 Dit is de weergaverichtlijn voor de gegevensdienst Aanbiedertaken.
 
 De richtlijn bevat verplichte acceptatiecriteria. De mockups zijn bedoeld ter inspiratie. Een persoonlijke gezondheidsomgeving (PGO) mag de schermen naar eigen inzicht vormgeven, zolang ze gebruiksvriendelijk zijn en aan de acceptatiecriteria voldoen.
 
 
-## 1.2.2 Doel
+## Doel
 
 Deze richtlijn helpt ontwikkelaars van PGO's om aanbiedertaken begrijpelijk weer te geven. Dat doet de richtlijn door:
 
@@ -21,7 +21,7 @@ De richtlijn beschrijft wélke gegevens de PGO toont en hoe ze heten. Daarnaast 
 
 Zorgverleners kunnen de richtlijn gebruiken bij het schrijven van titels, omschrijvingen en patiëntinstructies, zodat die begrijpelijk zijn voor de PGO-gebruiker.
 
-## 1.2.3 Scope
+## Scope
 
 De richtlijn gaat over de gegevens van aanbiedertaken die de PGO toont. Gegevens die de PGO via andere MedMij-gegevensdiensten verzamelt, vallen erbuiten.
 
@@ -39,7 +39,7 @@ Ook buiten de scope vallen:
 
 Zie voor deze onderwerpen het Solution Design en de FHIR Implementation Guide.
 
-## 1.2.4 Inhoud richtlijn
+## Inhoud richtlijn
 
 De PGO-gebruiker opent in de PGO het takenoverzicht. Vanuit dat overzicht opent de gebruiker een taak om de details te bekijken. De richtlijn beschrijft daarom twee niveaus van informatie:
 
@@ -51,7 +51,7 @@ Op welke manier de PGO de taakdetails toont, bijvoorbeeld door uitklappen, in ee
 
 **Waarom takenoverzicht en taakdetails?** PGO's tonen informatie op verschillende manieren: op een apart scherm, door uitklappen of in een paneel naast de lijst, en vaak per apparaat anders. De richtlijn legt daarom niet vast hoeveel schermen er zijn, maar welke informatie de gebruiker direct ziet en welke na een handeling. Zo past de richtlijn bij elk ontwerp, en blijft de PGO vrij in de uitwerking.
 
-### 1.2.4.1 Algemene acceptatiecriteria
+### Algemene acceptatiecriteria
 
 Deze criteria gelden voor het takenoverzicht, de taakdetails en het gedrag van de PGO, zoals meldingen bij het verzamelen van taken en het attenderen op de actualiteit van gegevens.
 
@@ -70,7 +70,7 @@ Deze criteria gelden voor het takenoverzicht, de taakdetails en het gedrag van d
 
 Voor een aantal termen worden nog patiëntvriendelijke termen vastgesteld. Zodra die beschikbaar zijn, vervangen ze de huidige termen in de Tabel met specificaties. (Dit was detailcriterium 1 in alpha.2.)
 
-#### 1.2.4.1.1 Gegevensactualiteit
+#### Gegevensactualiteit
 
 De PGO wijst de gebruiker erop dat de getoonde taakgegevens mogelijk niet actueel zijn. Daarvoor past de PGO een of meer van deze maatregelen toe:
 
@@ -84,7 +84,7 @@ De PGO wijst de gebruiker erop dat de getoonde taakgegevens mogelijk niet actuee
 
 - De PGO wijst de gebruiker met herinneringen of waarschuwingen erop dat het verstandig kan zijn om langdurige toestemming te geven.
 
-#### 1.2.4.1.2 Taak starten
+#### Taak starten
 
 De gebruiker voert een taak uit in de aanbiedermodule van de zorgaanbieder. De PGO biedt daarom bij elke taak in Te doen en Afgerond een actie om de taak te starten. Hoe minder handelingen de gebruiker daarvoor nodig heeft, hoe beter.
 
@@ -96,7 +96,7 @@ De gebruiker voert een taak uit in de aanbiedermodule van de zorgaanbieder. De P
 
 Voor de actie wordt een start-icoon aanbevolen. Of er een verklarende tekst bij staat, zoals "Bekijk resultaat" bij Afgerond, bepaalt de PGO zelf. De technische specificaties voor starten van de aanbiedermodule staat in het Solution Design.
 
-### 1.2.4.2 Taakstatussen en taakstatusgroepen
+### Taakstatussen en taakstatusgroepen
 
 De tabel geeft per FHIR-status de gebruiksvriendelijke term (A4) en de taakstatusgroep (A5).
 
@@ -121,7 +121,7 @@ De tabel geeft per FHIR-status de gebruiksvriendelijke term (A4) en de taakstatu
 
 - **Gestopt:** taken die niet meer uitgevoerd worden, omdat ze zijn geannuleerd, afgewezen of mislukt.
 
-### 1.2.4.3 Takenoverzicht
+### Takenoverzicht
 
 Het takenoverzicht toont de taken van alle zorgaanbieders op één pagina, ingedeeld in taakstatusgroepen (A5).
 
@@ -136,14 +136,14 @@ Het takenoverzicht toont de taken van alle zorgaanbieders op één pagina, inged
 | O3  | In de taakstatusgroep Te doen staat de taak met de vroegste einddatum van de uitvoerperiode standaard bovenaan. Bij een gelijke einddatum beslist de begindatum. Een taak zonder einddatum staat onderaan (zie O9). In Afgerond en Gestopt sorteert de PGO standaard op LastModified, de meest recente eerst. Ontbreekt LastModified, dan sorteert de PGO op de einddatum van de uitvoerperiode.                                                                                                                                                                                                                                                                                                                                                                     | M          |
 | O4  | De gebruiker kan zoeken op (een deel van) de tekst in alle datavelden die het takenoverzicht toont. Zoeken in andere datavelden mag, maar is niet verplicht. De PGO bepaalt het minimale aantal tekens; advies: drie.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | M          |
 | O5  | De gebruiker kan filteren op een of meer waarden van elk dataveld in het takenoverzicht, behalve op velden met vrije tekst: Titel (ActivityDefinition.title) en Omschrijving (Task.description). Filteren op vrije tekst levert te lange lijsten op; voor deze velden gebruikt de gebruiker de zoekfunctie (O4). Minimaal kan de gebruiker filteren op periode, zorgaanbieder en digitaal groepsplan. Het digitale groepsplan is wel vrije tekst (ServiceRequest.code.text), maar een zorgaanbieder gebruikt er maar een beperkt aantal waarden voor. Daarop mag de gebruiker daarom wel filteren. Bij periode kiest de gebruiker zelf de begin- en einddatum. Filteren op de FHIR-status is niet nodig: de taakstatusgroepen (A5) zijn voor de gebruiker voldoende. | M          |
-| O6  | De gebruiker kan sorteren op elk dataveld, behalve Omschrijving.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | M          |
+| O6  | De gebruiker kan sorteren op elk dataveld van het takenoverzicht, behalve Omschrijving.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | M          |
 | O7  | De PGO toont elke taak één keer. Een taak is uniek op basis van de business identifier. Elke zorgaanbieder bepaalt zelf het system en de waarde daarvan.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | M          |
 | O8  | De PGO maakt zichtbaar welke taken de gebruiker al heeft opgepakt: taken met de status in-progress of on-hold. Dat kan bijvoorbeeld met een icoon.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | S          |
 | O9  | Heeft een taak geen einddatum, dan toont de PGO geen einddatum. Bij sorteren en filteren behandelt de PGO de taak als een taak met een einddatum ver in de toekomst.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | M          |
 
 Zoeken is vooral nuttig in de taakstatusgroepen Afgerond en Gestopt, waar taken zich opstapelen.
 
-#### 1.2.4.3.1 Openen van het takenoverzicht
+#### Openen van het takenoverzicht
 
 Opent de PGO-gebruiker het takenoverzicht voor het eerst nadat hij de PGO heeft geopend, dan ziet hij direct welke taken zo snel mogelijk een actie van hem vragen: de taken waarvan de uitvoerperiode vandaag of morgen afloopt. Een taak zonder einddatum is dus nooit prominent (zie O9). Een taak is prominent als hij goed zichtbaar is en zich visueel onderscheidt van de andere taken in Te doen.
 
@@ -154,7 +154,7 @@ Opent de PGO-gebruiker het takenoverzicht voor het eerst nadat hij de PGO heeft 
 
 Keert de gebruiker na het uitvoeren van een taak in de aanbiedermodule terug in de PGO, dan bepaalt de PGO zelf welke taken prominent staan. Ook of een taak waarvan de uitvoerperiode al is verlopen prominent staat, bepaalt de PGO zelf.
 
-### 1.2.4.4 Taakdetails
+### Taakdetails
 
 De gebruiker ziet de taakdetails na het openen of uitklappen van een taak in het takenoverzicht. De gegevens in de mockup zijn fictief.
 
@@ -169,7 +169,7 @@ De gebruiker ziet de taakdetails na het openen of uitklappen van een taak in het
 
 De patiëntinstructie is een instructie voor deze ene gebruiker. De zorgverlener kan die invoeren bij het klaarzetten van de digitale activiteit. Niet patientspecifieke instructie hoe de aanbiedermodule te gebruiken staan in de aanbiedermodule zelf en vallen buiten deze richtlijn.
 
-### 1.2.4.5 Voorbeeld
+### Voorbeeld
 
 Het voorbeeld toont twee taken van dezelfde zorgaanbieder in het takenoverzicht en in de taakdetails. Velden zonder waarde zijn weggelaten (criterium A3).
 
@@ -204,7 +204,7 @@ Het voorbeeld toont twee taken van dezelfde zorgaanbieder in het takenoverzicht 
 | Patiëntinstructie        | Meet 7 dagen, 2 keer per dag, uw bloedglucose: nuchter vóór het ontbijt en vóór het avondeten. |
 | Herhaalschema            | 22-12-2025 t/m 28-12-2025, 2 keer per dag                                                      |
 
-## 1.2.5 Tabel met specificaties
+## Tabel met specificaties
 
 De tabellen tonen per dataveld van de gegevensdienst Aanbiedertaken waar de PGO het toont, met welke term en met welke prioriteit. De prioriteit volgt de MoSCoW-methode. Een dataveld dat niet in de tabellen staat, heeft prioriteit W.
 
@@ -226,7 +226,7 @@ In de kolom "Waar tonen" is gespecificeerd of het item in het taakoverzicht of i
 
 
 
-### 1.2.5.1 Taak (Task)
+### Taak (Task)
 
 Zie Logical Model Task.
 
@@ -238,7 +238,7 @@ Zie Logical Model Task.
 | Status                                   | Item        | pt-dataelement-4  | received                                                                       | b          | Optioneel kan de PGO zichtbaar maken dat de gebruiker een taak al heeft opgepakt (O8).                                                                | Status                   | Gebruiksvriendelijke term volgens de tabel Taakstatussen en taakstatusgroepen (1.2.4.2) | M          |
 | Priority                                 | Item        | pt-dataelement-5  | routine                                                                        | c          |                                                                                                                                                                                                              |                          |                                                                                         | W          |
 | Description                              | Item        | pt-dataelement-6  | Deze meting helpt om inzicht te krijgen in de bloedsuikerspiegel.              | a          |                                                                                                                                                                                                              | Omschrijving             |                                                                                         | M          |
-| ExecutionPeriod                          | Item        | pt-dataelement-7  | 2025-12-26T07:00:00+00:00 t/m 2025-12-26T22:59:00+00:00                        | a          | Periode waarin de gebruiker de taak moet of mag uitvoeren (begin en einde). De einddatum kan leeg zijn; zie O9.                                                                                              | Periode                  |                                                                                         | M          |
+| RequestedPeriod                          | Item        | pt-dataelement-7  | 2025-12-26T07:00:00+00:00 t/m 2025-12-26T22:59:00+00:00                        | a          | Periode waarin de gebruiker de taak moet of mag uitvoeren (begin en einde). De einddatum kan leeg zijn; zie O9.                                                                                              | Periode                  |                                                                                         | M          |
 | AuthoredOn                               | Item        | pt-dataelement-34 | 2025-12-19T10:20:00+00:00                                                      | b          | Datum en tijd waarop de taak is aangemaakt. Toont de PGO het, dan alleen in de taakdetails.                                                                                                                  | Aangemaakt op            |                                                                                         | C          |
 | LastModified                             | Item        | pt-dataelement-35 | 2025-12-22T06:03:00+00:00                                                      | b          | Datum en tijd van de laatste wijziging van de taak. Sorteerdatum voor Afgerond en Gestopt (O3). Toont de PGO het, dan alleen in de taakdetails.                                                              | Laatst gewijzigd         |                                                                                         | C          |
 | Identifier                               | Identifier  | pt-dataelement-33 | TASK-Glucose-9                                                                 | b          | Kenmerk van de taak bij de zorgaanbieder. De PGO gebruikt de business identifier om taken te ontdubbelen (O7). Toont de PGO het, dan alleen in de taakdetails.                                               | Taaknummer               |                                                                                         | C          |
@@ -247,7 +247,7 @@ Zie Logical Model Task.
 | ExecutionOrder                           | Reference   | pt-dataelement-19 | ServiceRequest/ProviderTasks-ServiceRequest-Execution-Glucosemeting-Van-Duinen | b          | Verwijzing naar de uitvoeringsopdracht (1.2.5.3).                                                                                                                                                            |                          |                                                                                         | C          |
 | Owner                                    | Reference   | pt-dataelement-24 | Tom van Duinen                                                                 | c          | Voorlopige weergave. De partij die de taak uitvoert. In deze richtlijn is dat de PGO-gebruiker. Het profiel staat ook andere uitvoerders toe (open-world modelling); die vallen buiten de scope (zie 1.2.3). |                          |                                                                                         | W          |
 
-### 1.2.5.2 Digitale activiteit (ActivityDefinition)
+### Digitale activiteit (ActivityDefinition)
 
 Zie Logical Model Digital activity.
 
@@ -256,7 +256,7 @@ Zie Logical Model Digital activity.
 | Digitale activiteit | Rootconcept | pt-dataelement-9  |                                          |            | Herbruikbare beschrijving van een digitale (eHealth-)activiteit. | Digitale activiteit     |                               |            |
 | Title               | Item        | pt-dataelement-10 | Bloedglucose meting volgens NHG protocol | a          | De titel die het takenoverzicht toont.                           | Titel                   |                               | M          |
 
-### 1.2.5.3 Uitvoeringsopdracht (ServiceRequest)
+### Uitvoeringsopdracht (ServiceRequest)
 
 Zie Logical Model Execution order. Deze gegevens zijn alleen aanwezig als de taak een patiëntinstructie of herhaalschema heeft. De prioriteiten gelden als ze aanwezig zijn.
 
@@ -267,7 +267,7 @@ Zie Logical Model Execution order. Deze gegevens zijn alleen aanwezig als de taa
 | Schedule            | Item        | pt-dataelement-17 | 2025-12-22 t/m 2025-12-28, 2 keer per dag                                                      | b          | Herhaalschema voor deze gebruiker.                                        | Herhaalschema           |                               | S          |
 | Requester           | Reference   | pt-dataelement-18 | A. de Haard, Huisarts                                                                          | c          | Zelfde gegeven als de aanvrager in de taak; de PGO toont die uit de taak. |                         |                               | W          |
 
-### 1.2.5.4 Digitaal groepsplan (DigitalGroupPlan)
+### Digitaal groepsplan (DigitalGroupPlan)
 
 Zie Logical Model Digital group plan. Een digitaal groepsplan bundelt verwante taken binnen dezelfde digitale zorgmodule. De taak verwijst ernaar via GroupPlan::DigitalGroupPlan (1.2.5.1).
 

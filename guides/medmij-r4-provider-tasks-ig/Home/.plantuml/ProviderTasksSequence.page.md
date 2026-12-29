@@ -45,7 +45,7 @@ PHR -> Patient : Show tasks grouped by Task.basedOn
 
 == Launch activity ==
 Patient -> PHR : Start digital activity
-PHR -> MOD : SMART App Launch\n(Endpoint.address; Task id in launch context)
+PHR -> MOD : SMART App Launch via browser redirect\n(Endpoint.address; Task id in launch context)
 MOD -> XIS : GET [base]/Task/[id]
 XIS --> MOD : 200 OK, pt-Task
 Patient -> MOD : Perform the activity
