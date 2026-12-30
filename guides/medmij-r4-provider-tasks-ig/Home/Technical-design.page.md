@@ -99,7 +99,7 @@ Creates the resources when a healthcare professional assigns a digital care modu
 - Create one `pt-DigitalGroupPlan` per module and set `ServiceRequest.code.text` to its display name.
 - Create a `pt-Task` for each unit of work the patient must perform, with `Task.basedOn` to the group plan and `ext-Task.DigitalActivity` to the matching `pt-DigitalActivity`. Multiple Tasks may point to the same group plan and the same digital activity.
 - Create a `pt-ExecutionOrder` only when the activity needs patient-specific scheduling or instructions. Use `occurrenceTiming` for a recurring schedule, `occurrenceDateTime` or `occurrencePeriod` for a single occurrence. A recurring schedule SHALL use a `pt-ExecutionOrder`.
-- The XIS SHOULD populate Task.lastModified whenever the date and time of the last modification is known. The element is optional in the pt-Task profile (0..1), but strongly recommended, because the PHR uses it to sort completed and stopped tasks.
+- The XIS SHALL populate Task.lastModified whenever the date and time of the last modification is known. The element is optional in the pt-Task profile (0..1), but strongly recommended, because the PHR uses it to sort completed and stopped tasks.
 
 **Personal healthcare environment (PHR)**
 The PHR read and dislay process for Task lists is as follows:
@@ -233,7 +233,7 @@ Content-Type: application/json-patch+json
 ]
 ```
 
-When the XIS processes a status update, it SHOULD set Task.lastModified to the date and time of that update. The module system does not need to include this element in the PATCH request.
+When the XIS processes a status update, it SHALL set Task.lastModified to the date and time of that update, if not done already. The module system does not need to include this element in the PATCH request.
 
 ### XIS: response message {#xis-response-message}
 
