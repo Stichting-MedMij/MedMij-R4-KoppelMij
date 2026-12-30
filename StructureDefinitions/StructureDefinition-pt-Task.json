@@ -308,6 +308,7 @@
         "id": "Task.lastModified",
         "path": "Task.lastModified",
         "short": "LastModified",
+        "comment": "The XIS SHALL populate this element whenever the date and time of the last modification is known. It is optional because the PHR uses it to sort completed and stopped tasks. See the implementation guide for how to keep this element up to date and how to handle its absence."
         "alias": [
           "MutatieDatumTijd"
         ],

@@ -28,6 +28,7 @@
 
 | Test material | 2 Additional resources added for Tom van Duinen with invalid values for meta.tag.system and meta.tag.value | [TOOLBOX1-977](https://medmij.atlassian.net/jira/browse/TOOLBOX1-977) |
 | Technical design | Fhir PUT removed from spec | [TOOLBOX1-1200](https://medmij.atlassian.net/browse/TOOLBOX1-1200) |
+| Technical design | On `pt-Task` a comment has been added to `.lastModified`, a XIS SHALL populate Task.lastModified whenever the date and time of the last modification is known. | [TOOLBOX1-988](https://medmij.atlassian.net/browse/TOOLBOX1-988) |
 
 ## 1.0.0-alpha.1
 
