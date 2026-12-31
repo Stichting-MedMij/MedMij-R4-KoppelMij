@@ -65,6 +65,7 @@ Description: "Patient-specific task that tells a patient what to do as part of a
   * ^definition = "The date and time this task was created."
   * ^alias = "CreatieDatumTijd"
 * lastModified
+  * ^comment = "ent": "The XIS SHALL populate this element whenever the date and time of the last modification is known. It is optional because the PHR uses it to sort completed and stopped tasks. See the implementation guide for how to keep this element up to date and how to handle its absence."
   * ^short = "LastModified"
   * ^definition = "The date and time of last modification to this task."
   * ^alias = "MutatieDatumTijd"
